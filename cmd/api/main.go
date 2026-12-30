@@ -1,0 +1,31 @@
+package main
+
+import (
+	"go_api/internal/config"
+	"go_api/internal/database"
+	"go_api/internal/route"
+	"log"
+
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	cfg, err := config.Load()
+	if err != nil {
+		log.Printf("something happen %v", err)
+	}
+
+	pool, err := database.Connect(cfg.DatabaseURl)
+	if err != nil {
+		log.Fatal("something happen %v", err)
+	}
+
+	defer pool.Close()
+
+	router := gin.Default()
+	router.SetTrustedProxies(nil)
+
+	router.GET("/", route.GetRoute)
+
+	router.Run(":" + cfg.Port)
+}
