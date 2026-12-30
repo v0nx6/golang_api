@@ -10,6 +10,7 @@ import (
 )
 
 func main() {
+
 	cfg, err := config.Load()
 	if err != nil {
 		log.Printf("something happen %v", err)
@@ -17,15 +18,19 @@ func main() {
 
 	pool, err := database.Connect(cfg.DatabaseURl)
 	if err != nil {
-		log.Fatal("something happen %v", err)
+		log.Fatal("something happen ", err)
 	}
 
 	defer pool.Close()
 
 	router := gin.Default()
-	router.SetTrustedProxies(nil)
+	router.SetTrustedProxies(nil) //just some stuff
 
-	router.GET("/", route.GetRoute)
+	// router.GET("/", route.GetRoute)
+	api := router.Group("/api")
+	{
+		api.GET("/testing", route.GetRoute)
+	}
 
 	router.Run(":" + cfg.Port)
 }

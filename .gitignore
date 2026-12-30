@@ -19,6 +19,7 @@ coverage.txt
 vendor/
 go.work
 go.work.sum
+postgres-language-server.jsonc
 
 .vscode/
 .idea/

@@ -12,23 +12,23 @@ func Connect(databaseUrl string) (*pgxpool.Pool, error) {
 
 	cfg, err := pgxpool.ParseConfig(databaseUrl)
 	if err != nil {
-		log.Printf("something happen %v", err)
+		log.Printf("something happend %v", err)
 		return nil, err
 	}
 
-	conn, err := pgxpool.NewWithConfig(ctx, cfg)
+	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
-		log.Printf("something happen %v", err)
+		log.Printf("something happend %v", err)
 		return nil, err
 	}
 
-	err = conn.Ping(ctx)
+	err = pool.Ping(ctx)
 	if err != nil {
-		log.Printf("something happen %v", err)
-		conn.Close()
+		log.Printf("something happend %v", err)
+		pool.Close()
 		return nil, err
 	}
 
-	log.Println("succes to connect to postgres DB")
-	return conn, nil
+	log.Printf("succes to Connect")
+	return pool, nil
 }
