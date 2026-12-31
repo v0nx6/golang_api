@@ -3,6 +3,7 @@ package main
 import (
 	"go_api/internal/config"
 	"go_api/internal/database"
+	"go_api/internal/handlers"
 	"go_api/internal/route"
 	"log"
 
@@ -30,6 +31,8 @@ func main() {
 	api := router.Group("/api")
 	{
 		api.GET("/testing", route.GetRoute)
+		api.POST("/addTodos", handlers.CreateTodoHandler(pool))
+		api.GET("/getAll")
 	}
 
 	router.Run(":" + cfg.Port)

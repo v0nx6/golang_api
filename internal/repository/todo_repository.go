@@ -15,16 +15,16 @@ func CreateTodos(pool *pgxpool.Pool, title string, completed bool) (*models.Mode
 	query := `
 		INSERT INTO todos_users (title, completed)
 		VALUES ($1, $2)
-		RETURNING id, created_at, updated_at
+		RETURNING id, title, created_at, updated_at, completed
 	`
 
 	todo := &models.Models{}
 	err := pool.QueryRow(ctx, query, title, completed).Scan(
 		&todo.ID,
 		&todo.Title,
-		&todo.Completed,
 		&todo.Created_at,
 		&todo.Updated_at,
+		&todo.Completed,
 	)
 
 	if err != nil {
