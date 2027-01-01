@@ -33,6 +33,7 @@ func main() {
 		api.POST("/addTodos", route.CreateTodosHandler(pool))
 		api.GET("/getAll", route.GetTodosHandler(pool))
 		api.DELETE("/delete/:id", route.DeleteTodosHandler(pool))
+		api.GET("/getTodos/:id", route.GetTodosByIDHandler(pool))
 	}
 
 	router.Run(":" + cfg.Port)
