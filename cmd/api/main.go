@@ -40,6 +40,9 @@ func main() {
 	auth := router.Group("/auth")
 	{
 		auth.POST("/register", userroute.UserRegisterHandler(pool))
+		auth.GET("/my/:id", userroute.GetUserByIDHandler(pool))
+		auth.POST("/login", userroute.UsersLoginHandler(pool, cfg.JWT))
+		auth.DELETE("/delete", userroute.DeleteUserHandler(pool))
 	}
 
 	router.Run(":" + cfg.Port)

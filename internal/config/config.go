@@ -8,7 +8,7 @@ import (
 )
 
 type Config struct {
-	DatabaseURl, Port string
+	DatabaseURl, Port, JWT string
 }
 
 func Load() (*Config, error) {
@@ -21,6 +21,7 @@ func Load() (*Config, error) {
 	config := &Config{
 		DatabaseURl: os.Getenv("DATABASE_URL"),
 		Port:        os.Getenv("PORT"),
+		JWT:         os.Getenv("JWT_SECRET"),
 	}
 
 	return config, nil
