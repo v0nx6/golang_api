@@ -1,1 +1,1 @@
-drop database if exists users;
+drop table if exists users;

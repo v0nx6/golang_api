@@ -4,6 +4,7 @@ import (
 	"go_api/internal/config"
 	"go_api/internal/database"
 	"go_api/internal/route"
+	userroute "go_api/internal/user_route"
 	"log"
 
 	"github.com/gin-gonic/gin"
@@ -34,6 +35,11 @@ func main() {
 		api.GET("/getAll", route.GetTodosHandler(pool))
 		api.DELETE("/delete/:id", route.DeleteTodosHandler(pool))
 		api.GET("/getTodos/:id", route.GetTodosByIDHandler(pool))
+	}
+
+	auth := router.Group("/auth")
+	{
+		auth.POST("/register", userroute.UserRegisterHandler(pool))
 	}
 
 	router.Run(":" + cfg.Port)
